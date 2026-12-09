@@ -28,12 +28,6 @@ export function initAuthAndSplash({ skipSplashOnBoot = false } = {}) {
   const authSubmitBtn = document.getElementById('authSubmitBtn');
   const forgotPasswordBtn = document.getElementById('forgotPasswordBtn');
 
-  const otpForm = document.getElementById('otpForm');
-  const otpEmailDisplay = document.getElementById('otpEmailDisplay');
-  const otpTokenInput = document.getElementById('otpTokenInput');
-  const resendOtpBtn = document.getElementById('resendOtpBtn');
-  const backFromOtpBtn = document.getElementById('backFromOtpBtn');
-
   const forgotForm = document.getElementById('forgotForm');
   const resetEmail = document.getElementById('resetEmail');
   const backToSignInBtn = document.getElementById('backToSignInBtn');
@@ -158,7 +152,6 @@ export function initAuthAndSplash({ skipSplashOnBoot = false } = {}) {
 
   function hideAllAuthForms() {
     authForm.hidden = true;
-    otpForm.hidden = true;
     forgotForm.hidden = true;
     recoveryForm.hidden = true;
   }
@@ -218,7 +211,6 @@ export function initAuthAndSplash({ skipSplashOnBoot = false } = {}) {
   });
 
   backToSignInBtn.addEventListener('click', () => setAuthMode('signin'));
-  backFromOtpBtn.addEventListener('click', () => setAuthMode('signup'));
   backFromRecoveryBtn.addEventListener('click', () => setAuthMode('signin'));
 
   // Sign In / Create Account
@@ -232,24 +224,30 @@ export function initAuthAndSplash({ skipSplashOnBoot = false } = {}) {
     if (!supabase) {
       const users = getLocalUsers();
       if (authMode === 'signup') {
-        const name = authName.value.trim() || email.split('@')[0];
+        const name = authName.value.trim();
+        if (!name) {
+          showStatus('Please enter your full name.', 'error');
+          return;
+        }
         if (users.some((u) => u.email === email)) {
-          showStatus('Account already exists. Please Sign In.', 'error');
+          showStatus('Account already exists. Please Log in.', 'error');
           return;
         }
         const newUser = { name, email, password };
         users.push(newUser);
         saveLocalUsers(users);
-        setLocalSession({ name, email });
-        showApp(newUser);
+        setAuthMode('signin');
+        authEmail.value = email;
+        authPassword.value = '';
+        showStatus('Account created! Now Log in with your email and password.', 'success');
       } else {
         const found = users.find((u) => u.email === email);
         if (!found) {
-          showStatus('No account found for this email. Click Create Account.', 'error');
+          showStatus('No account found for this email. Click Sign up.', 'error');
           return;
         }
         if (found.password !== password) {
-          showStatus('Incorrect password. Try again or click Forgot Password?.', 'error');
+          showStatus('Incorrect password. Try again or click Forgot password?.', 'error');
           return;
         }
         setLocalSession({ name: found.name, email: found.email });
@@ -259,31 +257,44 @@ export function initAuthAndSplash({ skipSplashOnBoot = false } = {}) {
     }
 
     if (authMode === 'signup') {
-      const fullName = authName.value.trim() || email.split('@')[0];
+      const fullName = authName.value.trim();
+      if (!fullName) {
+        showStatus('Please enter your full name.', 'error');
+        return;
+      }
       authSubmitBtn.disabled = true;
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: { data: { full_name: fullName } },
       });
-      authSubmitBtn.disabled = false;
 
       if (error) {
+        authSubmitBtn.disabled = false;
         showStatus(error.message, 'error');
         return;
       }
 
-      if (data?.session?.user) {
-        showApp(data.session.user);
-        return;
+      if (data?.user?.id) {
+        try {
+          await supabase.from('profiles').upsert({
+            id: data.user.id,
+            full_name: fullName,
+            email,
+          });
+        } catch {
+          // profiles table is optional
+        }
       }
 
-      pendingEmail = email;
-      otpEmailDisplay.textContent = email;
-      otpTokenInput.value = '';
-      hideAllAuthForms();
-      otpForm.hidden = false;
-      showStatus('OTP sent to your email. Enter it below to verify.', 'success');
+      if (data?.session) {
+        await supabase.auth.signOut();
+      }
+      authSubmitBtn.disabled = false;
+      setAuthMode('signin');
+      authEmail.value = email;
+      authPassword.value = '';
+      showStatus('Account saved in Supabase! Now Log in with your email and password.', 'success');
     } else {
       authSubmitBtn.disabled = true;
       const { data, error } = await supabase.auth.signInWithPassword({
@@ -293,66 +304,11 @@ export function initAuthAndSplash({ skipSplashOnBoot = false } = {}) {
       authSubmitBtn.disabled = false;
 
       if (error) {
-        if (/email not confirmed/i.test(error.message)) {
-          pendingEmail = email;
-          otpEmailDisplay.textContent = email;
-          hideAllAuthForms();
-          otpForm.hidden = false;
-          showStatus('Email not verified yet. Enter your OTP or click Resend OTP.', 'error');
-          return;
-        }
         showStatus(error.message, 'error');
         return;
       }
 
       showApp(data.user);
-    }
-  });
-
-  // Verify Email OTP Token (Supabase)
-  otpForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    hideStatus();
-    if (!supabase) return;
-
-    const token = otpTokenInput.value.trim();
-    let { data, error } = await supabase.auth.verifyOtp({
-      email: pendingEmail,
-      token,
-      type: 'signup',
-    });
-
-    if (error) {
-      const fallback = await supabase.auth.verifyOtp({
-        email: pendingEmail,
-        token,
-        type: 'email',
-      });
-      data = fallback.data;
-      error = fallback.error;
-    }
-
-    if (error) {
-      showStatus(error.message, 'error');
-      return;
-    }
-
-    if (data?.user) {
-      showApp(data.user);
-    }
-  });
-
-  resendOtpBtn.addEventListener('click', async () => {
-    hideStatus();
-    if (!supabase || !pendingEmail) return;
-    const { error } = await supabase.auth.resend({
-      type: 'signup',
-      email: pendingEmail,
-    });
-    if (error) {
-      showStatus(error.message, 'error');
-    } else {
-      showStatus(`New OTP sent to ${pendingEmail}.`, 'success');
     }
   });
 
