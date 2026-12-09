@@ -4,92 +4,36 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BijliHisab — Chhattisgarh Meter &amp; Unit Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./auth-splash.css" />
   </head>
   <body>
-    <!-- 1. Animated Intro Splash Screen -->
+    <!-- 1. User-Friendly 5s Intro Animation (No Skip) -->
     <div id="splashScreen" class="splash-screen" role="dialog" aria-label="BijliHisab Intro">
       <div class="splash-card">
-        <button type="button" class="btn splash-skip" id="skipSplashBtn">Skip Intro →</button>
+        <img
+          src="./assets/bijlihisab-logo.jpg"
+          alt="BijliHisab — Calculate and save your past bijli bill"
+          class="friendly-logo"
+        />
+        <h2 class="friendly-title">Welcome to BijliHisab</h2>
+        <p class="friendly-sub" id="splashStatusText">Simple Chhattisgarh electricity bill &amp; unit calculator</p>
 
-        <div class="story-stage">
-          <!-- Stage 1: Simple 3-step app explainer (no person) -->
-          <div id="storyScene" class="story-scene">
-            <svg viewBox="0 0 400 185" width="100%" height="185" aria-hidden="true">
-              <defs>
-                <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
-                  <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.12" />
-                </filter>
-              </defs>
+        <div class="friendly-steps" aria-hidden="true">
+          <div class="friendly-step active" id="fStep1">1. Enter Meter</div>
+          <div class="friendly-step" id="fStep2">2. See ₹ Bill</div>
+          <div class="friendly-step" id="fStep3">3. Save History</div>
+        </div>
 
-              <!-- Step 1: Meter Card (Left) -->
-              <g filter="url(#softShadow)">
-                <rect x="16" y="22" width="154" height="136" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
-                <text x="93" y="42" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="800" letter-spacing="0.6">kWh METER</text>
-
-                <!-- Start Reading -->
-                <rect x="28" y="50" width="130" height="28" rx="6" fill="#0f172a" />
-                <text x="78" y="68" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700" font-family="monospace">13763</text>
-                <rect x="132" y="55" width="16" height="18" rx="3" fill="#991b1b" />
-                <text x="140" y="68" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="monospace">1</text>
-
-                <!-- End Reading -->
-                <rect x="28" y="86" width="130" height="28" rx="6" fill="#0f172a" />
-                <text x="78" y="104" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700" font-family="monospace">13855</text>
-                <rect x="132" y="91" width="16" height="18" rx="3" fill="#991b1b" />
-                <text x="140" y="104" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="monospace">0</text>
-
-                <!-- Dates -->
-                <rect x="28" y="122" width="130" height="22" rx="5" fill="#e2e8f0" />
-                <text x="93" y="136" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="700">7 Oct → 8 Dec 2026</text>
-                <rect class="svg-scan-beam" x="28" y="52" width="130" height="4" rx="2" fill="#22c55e" opacity="0.7" />
-              </g>
-
-              <!-- Flow Arrow -->
-              <g id="flowArrow" opacity="0.35">
-                <line x1="178" y1="90" x2="214" y2="90" stroke="#0f766e" stroke-width="3" stroke-linecap="round" />
-                <polyline points="206,82 216,90 206,98" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-              </g>
-
-              <!-- Step 2 & 3: Result Card (Right) -->
-              <g filter="url(#softShadow)">
-                <rect x="224" y="22" width="160" height="136" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
-
-                <!-- Waiting state -->
-                <g id="phoneStepWait">
-                  <text x="304" y="84" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700">CSPDCL / FLAT RATE</text>
-                  <text x="304" y="102" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="600">Ready to calculate…</text>
-                </g>
-
-                <!-- Calculating / Total Amount -->
-                <g id="phoneStepTotal" hidden>
-                  <text x="304" y="44" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="700">91.9 kWh · 91,900 Wh</text>
-                  <rect x="238" y="54" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
-                  <text x="304" y="72" text-anchor="middle" fill="#065f46" font-size="8" font-weight="800" letter-spacing="0.5">TOTAL BILL</text>
-                  <text x="304" y="98" text-anchor="middle" fill="#047857" font-size="20" font-weight="800" id="animRupeeCounter">₹ 0.00</text>
-
-                  <!-- Saved badge (Beat 3) -->
-                  <g id="savedBadge" hidden>
-                    <rect x="248" y="122" width="112" height="22" rx="11" fill="#0f766e" />
-                    <text x="304" y="136" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">SAVED IN HISTORY ✓</text>
-                  </g>
-                </g>
-              </g>
-            </svg>
-            <p class="story-caption" id="storyCaption">1. Enter your past &amp; current kWh meter readings</p>
-            <p class="story-sub" id="storySub">Select your start &amp; end dates</p>
-          </div>
-
-          <!-- Stage 2: BijliHisab Logo + TeamZero9 Punchline -->
-          <div id="brandReveal" class="brand-reveal" hidden>
-            <img src="./assets/bijlihisab-logo.jpg" alt="BijliHisab — Calculate and save your past bijli bill" class="splash-logo" />
-            <div class="punchline-box">
-              <div class="punchline-main">A product by TeamZero9</div>
-              <div class="punchline-sub">Founder &amp; CEO: Harshit Mishra</div>
-              <div class="punchline-sub" style="margin-top: 4px; color: #334155;">Developed by Harshit Mishra</div>
-            </div>
-          </div>
+        <div class="friendly-credit" id="friendlyCredit" hidden>
+          <strong>A product by TeamZero9</strong><br />
+          Founder &amp; CEO: Harshit Mishra · Developed by Harshit Mishra
         </div>
 
         <div class="splash-progress" aria-hidden="true">
@@ -98,154 +42,109 @@
       </div>
     </div>
 
-    <!-- 2. Sign In / Create Account / Email OTP / Forgot Password Screen (Instagram Dark-Mode Style) -->
+    <!-- 2. Instagram-Style Sign In / Create Account / Forgot Password Screen -->
     <div id="authScreen" class="auth-screen" hidden>
-      <div class="auth-stack">
-        <div class="auth-card">
-          <div class="auth-logo-wrap" id="authLogoWrap">
+      <div class="ig-stack">
+        <div class="auth-card ig-card">
+          <div class="auth-logo-wrap">
             <img src="./assets/bijlihisab-logo.jpg" alt="BijliHisab Logo" class="auth-logo" />
+            <div class="auth-tagline">BijliHisab · TeamZero9</div>
           </div>
 
           <!-- Sign In / Create Account Form -->
-          <form id="authForm" class="auth-form">
-            <button type="button" class="ig-back-btn" id="backFromSignUpBtn" aria-label="Back to Log in" hidden>‹</button>
-            <h2 class="ig-heading" id="authHeading">Log into BijliHisab</h2>
-            <p class="ig-subtext" id="authSubtext" hidden>Create your account to save &amp; track bills.</p>
-
+          <form id="authForm" class="auth-form ig-form">
             <div class="field-group" id="authNameGroup" hidden>
-              <input type="text" id="authName" placeholder="Full name" aria-label="Full name" />
+              <input type="text" id="authName" class="ig-input" aria-label="Full Name" placeholder="Full Name" />
             </div>
             <div class="field-group">
-              <input type="email" id="authEmail" required placeholder="Email address" aria-label="Email address" />
+              <input type="email" id="authEmail" class="ig-input" aria-label="Email Address" required placeholder="Email address" />
             </div>
             <div class="field-group">
-              <input type="password" id="authPassword" required minlength="6" placeholder="Password" aria-label="Password" />
+              <input type="password" id="authPassword" class="ig-input" aria-label="Password" required minlength="6" placeholder="Password (min. 6 chars)" />
             </div>
-
-            <button type="submit" class="btn btn-ig-pill" id="authSubmitBtn">
+            <button type="submit" class="btn btn-primary ig-submit" id="authSubmitBtn">
               Log in
             </button>
 
-            <div id="igForgotWrap" class="ig-forgot-wrap">
-              <button type="button" class="ig-forgot-btn" id="forgotPasswordBtn">Find your account</button>
-            </div>
+            <div class="ig-or" id="authOrRow"><span>OR</span></div>
 
-            <div id="igCreateWrap" class="ig-create-wrap">
-              <button type="button" class="btn btn-ig-outline" id="authSwitchBtn">
-                Create new account
-              </button>
+            <div style="text-align: center;" id="forgotRow">
+              <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
             </div>
           </form>
 
           <!-- Email OTP Verification Form -->
-          <form id="otpForm" class="auth-form" hidden>
-            <button type="button" class="ig-back-btn" id="backFromOtpBtn" aria-label="Back">‹</button>
-            <h2 class="ig-heading">Verify your email</h2>
-            <p class="ig-subtext">
-              Enter the verification code sent to <strong id="otpEmailDisplay"></strong>.
+          <form id="otpForm" class="auth-form ig-form" hidden>
+            <p style="margin: 0; font-size: 0.82rem; color: var(--text-muted); text-align: center;">
+              Enter the verification OTP sent to <strong id="otpEmailDisplay"></strong>.
             </p>
             <div class="field-group">
               <input
                 type="text"
                 id="otpTokenInput"
+                class="ig-input"
                 inputmode="numeric"
-                maxlength="10"
+                maxlength="8"
                 required
-                placeholder="Enter 6-digit OTP"
-                aria-label="Email OTP Token"
-                style="letter-spacing: 0.2em; font-weight: 700; text-align: center; font-size: 1.05rem;"
+                placeholder="6-digit OTP"
+                style="letter-spacing: 0.2em; font-weight: 700; text-align: center;"
               />
             </div>
-            <button type="submit" class="btn btn-ig-pill">
-              Continue
+            <button type="submit" class="btn btn-primary ig-submit">
+              Verify OTP &amp; Log in
             </button>
-            <div style="text-align: center; margin-top: 6px;">
-              <button type="button" class="ig-link-blue" id="resendOtpBtn">Resend OTP</button>
+            <div class="auth-row-between">
+              <button type="button" class="link-btn" id="resendOtpBtn">Resend OTP</button>
+              <button type="button" class="link-btn" id="backFromOtpBtn">← Back</button>
             </div>
           </form>
 
-          <!-- Forgot Password Step 1: Enter Email -->
-          <form id="forgotForm" class="auth-form" hidden>
-            <button type="button" class="ig-back-btn" id="backToSignInBtn" aria-label="Back to Log in">‹</button>
-            <h2 class="ig-heading">Find your account</h2>
-            <p class="ig-subtext">
-              Enter your registered Gmail / email address.
+          <!-- Forgot Password Form -->
+          <form id="forgotForm" class="auth-form ig-form" hidden>
+            <p style="margin: 0; font-size: 0.82rem; color: var(--text-muted); text-align: center;">
+              Enter your email and we'll send an OTP to reset your password.
             </p>
             <div class="field-group">
-              <input type="email" id="resetEmail" required placeholder="Email address" aria-label="Registered Email" />
+              <input type="email" id="resetEmail" class="ig-input" aria-label="Registered Email" required placeholder="Registered email address" />
             </div>
-            <p class="ig-helper-note">
-              Supabase will send a verification code to your email.
-            </p>
-            <button type="submit" class="btn btn-ig-pill" id="forgotSubmitBtn">
-              Generate OTP
+            <button type="submit" class="btn btn-primary ig-submit">
+              Send Reset OTP
+            </button>
+            <button type="button" class="link-btn" id="backToSignInBtn" style="text-align: center;">
+              ← Back to Log in
             </button>
           </form>
 
-          <!-- Forgot Password Step 2: Verify OTP Code -->
-          <form id="recoveryOtpForm" class="auth-form" hidden>
-            <button type="button" class="ig-back-btn" id="backFromRecoveryOtpBtn" aria-label="Back">‹</button>
-            <h2 class="ig-heading">Verify reset code</h2>
-            <p class="ig-subtext">
-              Enter the code sent to <strong id="recoveryEmailDisplay"></strong>.
+          <!-- Recovery OTP + New Password Form -->
+          <form id="recoveryForm" class="auth-form ig-form" hidden>
+            <p style="margin: 0; font-size: 0.82rem; color: var(--text-muted); text-align: center;">
+              Enter the OTP sent to <strong id="recoveryEmailDisplay"></strong> and set a new password.
             </p>
             <div class="field-group">
-              <input
-                type="text"
-                id="recoveryOtpInput"
-                inputmode="numeric"
-                maxlength="10"
-                required
-                placeholder="Enter 6-digit OTP"
-                aria-label="Recovery OTP Token"
-                style="letter-spacing: 0.2em; font-weight: 700; text-align: center; font-size: 1.05rem;"
-              />
-            </div>
-            <button type="submit" class="btn btn-ig-pill" id="verifyRecoveryOtpBtn">
-              Verify Code
-            </button>
-            <div style="text-align: center; margin-top: 6px;">
-              <button type="button" class="ig-link-blue" id="resendRecoveryOtpBtn">Resend OTP</button>
-            </div>
-          </form>
-
-          <!-- Forgot Password Step 3: Create New Password -->
-          <form id="recoveryPasswordForm" class="auth-form" hidden>
-            <button type="button" class="ig-back-btn" id="backFromRecoveryPwdBtn" aria-label="Back to Log in">‹</button>
-            <h2 class="ig-heading">Create new password</h2>
-            <p class="ig-subtext">
-              Your email is verified. Set a new password for your account.
-            </p>
-            <div class="field-group">
-              <input type="password" id="recoveryNewPassword" required minlength="6" placeholder="New password (min. 6 chars)" aria-label="New Password" />
+              <input type="text" id="recoveryOtpInput" class="ig-input" inputmode="numeric" maxlength="8" required placeholder="Recovery OTP" />
             </div>
             <div class="field-group">
-              <input type="password" id="recoveryConfirmPassword" required minlength="6" placeholder="Confirm new password" aria-label="Confirm New Password" />
+              <input type="password" id="recoveryNewPassword" class="ig-input" required minlength="6" placeholder="New password (min. 6 chars)" />
             </div>
-            <button type="submit" class="btn btn-ig-pill" id="saveNewPasswordBtn">
+            <button type="submit" class="btn btn-primary ig-submit">
               Save New Password
             </button>
+            <div class="auth-row-between">
+              <button type="button" class="link-btn" id="resendRecoveryOtpBtn">Resend Reset OTP</button>
+              <button type="button" class="link-btn" id="backFromRecoveryBtn">← Back to Log in</button>
+            </div>
           </form>
-
-          <!-- Save Login Credentials Popup (after Create Account OTP verification) -->
-          <div id="saveCredsModal" class="ig-save-creds" hidden>
-            <div class="ig-save-icon" aria-hidden="true">⚡</div>
-            <h2 class="ig-heading" style="text-align: center;">Save your login info?</h2>
-            <p class="ig-subtext" style="text-align: center;">
-              We can save your login info for <strong id="saveCredsEmailDisplay"></strong> so you won't need to type it again next time.
-            </p>
-            <button type="button" class="btn btn-ig-pill" id="saveCredsYesBtn">
-              Save
-            </button>
-            <button type="button" class="btn btn-ig-outline" id="saveCredsNoBtn" style="margin-top: 8px;">
-              Not now
-            </button>
-          </div>
 
           <div id="authStatus" class="auth-status" hidden></div>
         </div>
 
-        <div class="auth-credit">BijliHisab · TeamZero9 · Developed by Harshit Mishra</div>
+        <!-- Instagram-style bottom switch card -->
+        <div class="ig-switch-card" id="authSwitchCard">
+          <span id="authSwitchPrompt">Don't have an account?</span>
+          <button type="button" class="link-btn" id="authSwitchBtn">Sign up</button>
+        </div>
+
+        <div class="auth-credit">BijliHisab · A product by TeamZero9 · Developed by Harshit Mishra</div>
       </div>
     </div>
 

@@ -1,21 +1,21 @@
 :root {
-  --bg: #f6f5f0;
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --surface-muted: #f0eee6;
-  --border: #e2dfd5;
-  --text: #181a1f;
-  --text-muted: #5b616e;
-  --accent: #0f766e;
-  --accent-hover: #0d625b;
-  --accent-soft: #e6f4f1;
-  --danger: #b91c1c;
+  --surface-muted: #f3f4f6;
+  --border: #e5e7eb;
+  --text: #111827;
+  --text-muted: #6b7280;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eff6ff;
+  --danger: #dc2626;
   --danger-soft: #fef2f2;
-  --meter-bg: #1c2026;
-  --meter-digit: #f8fafc;
-  --meter-tenth-bg: #991b1b;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
-  --radius: 14px;
+  --meter-bg: #1f2937;
+  --meter-digit: #f9fafb;
+  --meter-tenth-bg: #2563eb;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
 }
 
 *,
@@ -281,7 +281,7 @@ button:focus-visible {
 
 .digit-input.tenth {
   background: var(--meter-tenth-bg);
-  border-color: #dc2626;
+  border-color: #3b82f6;
   color: #fff;
 }
 
@@ -428,7 +428,7 @@ button:focus-visible {
 /* Summary & Breakdown */
 .hero-total {
   background: var(--accent-soft);
-  border: 1px solid #bae0d8;
+  border: 1px solid #bfdbfe;
   border-radius: 12px;
   padding: 16px;
   display: flex;
@@ -451,7 +451,7 @@ button:focus-visible {
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #0b4f49;
+  color: #1e3a8a;
 }
 
 .metrics-grid {
