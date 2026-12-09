@@ -16,8 +16,10 @@ export function initAuthAndSplash({ skipSplashOnBoot = false } = {}) {
   const authScreen = document.getElementById('authScreen');
   const appShell = document.getElementById('appShell');
 
-  const authTabSignIn = document.getElementById('authTabSignIn');
-  const authTabSignUp = document.getElementById('authTabSignUp');
+  const authSwitchPrompt = document.getElementById('authSwitchPrompt');
+  const authSwitchBtn = document.getElementById('authSwitchBtn');
+  const authOrRow = document.getElementById('authOrRow');
+  const forgotRow = document.getElementById('forgotRow');
   const authForm = document.getElementById('authForm');
   const authNameGroup = document.getElementById('authNameGroup');
   const authName = document.getElementById('authName');
@@ -167,12 +169,15 @@ export function initAuthAndSplash({ skipSplashOnBoot = false } = {}) {
     hideAllAuthForms();
     authForm.hidden = false;
     const isSignUp = mode === 'signup';
-    authTabSignIn.setAttribute('aria-pressed', String(!isSignUp));
-    authTabSignUp.setAttribute('aria-pressed', String(isSignUp));
     authNameGroup.hidden = !isSignUp;
     authName.required = isSignUp;
-    forgotPasswordBtn.hidden = isSignUp;
-    authSubmitBtn.textContent = isSignUp ? 'Create Account' : 'Sign In';
+    authOrRow.hidden = isSignUp;
+    forgotRow.hidden = isSignUp;
+    authSubmitBtn.textContent = isSignUp ? 'Sign up' : 'Log in';
+    authSwitchPrompt.textContent = isSignUp
+      ? 'Have an account?'
+      : "Don't have an account?";
+    authSwitchBtn.textContent = isSignUp ? 'Log in' : 'Sign up';
   }
 
   function showApp(user) {
@@ -201,8 +206,9 @@ export function initAuthAndSplash({ skipSplashOnBoot = false } = {}) {
     }
   }
 
-  authTabSignIn.addEventListener('click', () => setAuthMode('signin'));
-  authTabSignUp.addEventListener('click', () => setAuthMode('signup'));
+  authSwitchBtn.addEventListener('click', () => {
+    setAuthMode(authMode === 'signin' ? 'signup' : 'signin');
+  });
 
   forgotPasswordBtn.addEventListener('click', () => {
     hideStatus();

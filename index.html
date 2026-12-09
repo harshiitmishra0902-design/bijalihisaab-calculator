@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BijliHisab — Chhattisgarh Meter &amp; Unit Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./auth-splash.css" />
   </head>
@@ -36,104 +42,108 @@
       </div>
     </div>
 
-    <!-- 2. Sign In / Create Account / Email OTP / Forgot Password Screen -->
+    <!-- 2. Instagram-Style Sign In / Create Account / Forgot Password Screen -->
     <div id="authScreen" class="auth-screen" hidden>
-      <div class="auth-card">
-        <div class="auth-logo-wrap">
-          <img src="./assets/bijlihisab-logo.jpg" alt="BijliHisab Logo" class="auth-logo" />
-          <div class="auth-tagline">A product by TeamZero9 · Founder &amp; CEO: Harshit Mishra</div>
+      <div class="ig-stack">
+        <div class="auth-card ig-card">
+          <div class="auth-logo-wrap">
+            <img src="./assets/bijlihisab-logo.jpg" alt="BijliHisab Logo" class="auth-logo" />
+            <div class="ig-wordmark">BijliHisab</div>
+            <div class="auth-tagline">TeamZero9 · Founder &amp; CEO: Harshit Mishra</div>
+          </div>
+
+          <!-- Sign In / Create Account Form -->
+          <form id="authForm" class="auth-form ig-form">
+            <div class="field-group" id="authNameGroup" hidden>
+              <input type="text" id="authName" class="ig-input" aria-label="Full Name" placeholder="Full Name" />
+            </div>
+            <div class="field-group">
+              <input type="email" id="authEmail" class="ig-input" aria-label="Email Address" required placeholder="Email address" />
+            </div>
+            <div class="field-group">
+              <input type="password" id="authPassword" class="ig-input" aria-label="Password" required minlength="6" placeholder="Password (min. 6 chars)" />
+            </div>
+            <button type="submit" class="btn btn-primary ig-submit" id="authSubmitBtn">
+              Log in
+            </button>
+
+            <div class="ig-or" id="authOrRow"><span>OR</span></div>
+
+            <div style="text-align: center;" id="forgotRow">
+              <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot password?</button>
+            </div>
+          </form>
+
+          <!-- Email OTP Verification Form -->
+          <form id="otpForm" class="auth-form ig-form" hidden>
+            <p style="margin: 0; font-size: 0.82rem; color: var(--text-muted); text-align: center;">
+              Enter the verification OTP sent to <strong id="otpEmailDisplay"></strong>.
+            </p>
+            <div class="field-group">
+              <input
+                type="text"
+                id="otpTokenInput"
+                class="ig-input"
+                inputmode="numeric"
+                maxlength="8"
+                required
+                placeholder="6-digit OTP"
+                style="letter-spacing: 0.2em; font-weight: 700; text-align: center;"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary ig-submit">
+              Verify OTP &amp; Log in
+            </button>
+            <div class="auth-row-between">
+              <button type="button" class="link-btn" id="resendOtpBtn">Resend OTP</button>
+              <button type="button" class="link-btn" id="backFromOtpBtn">← Back</button>
+            </div>
+          </form>
+
+          <!-- Forgot Password Form -->
+          <form id="forgotForm" class="auth-form ig-form" hidden>
+            <p style="margin: 0; font-size: 0.82rem; color: var(--text-muted); text-align: center;">
+              Enter your email and we'll send an OTP to reset your password.
+            </p>
+            <div class="field-group">
+              <input type="email" id="resetEmail" class="ig-input" aria-label="Registered Email" required placeholder="Registered email address" />
+            </div>
+            <button type="submit" class="btn btn-primary ig-submit">
+              Send Reset OTP
+            </button>
+            <button type="button" class="link-btn" id="backToSignInBtn" style="text-align: center;">
+              ← Back to Log in
+            </button>
+          </form>
+
+          <!-- Recovery OTP + New Password Form -->
+          <form id="recoveryForm" class="auth-form ig-form" hidden>
+            <p style="margin: 0; font-size: 0.82rem; color: var(--text-muted); text-align: center;">
+              Enter the OTP sent to <strong id="recoveryEmailDisplay"></strong> and set a new password.
+            </p>
+            <div class="field-group">
+              <input type="text" id="recoveryOtpInput" class="ig-input" inputmode="numeric" maxlength="8" required placeholder="Recovery OTP" />
+            </div>
+            <div class="field-group">
+              <input type="password" id="recoveryNewPassword" class="ig-input" required minlength="6" placeholder="New password (min. 6 chars)" />
+            </div>
+            <button type="submit" class="btn btn-primary ig-submit">
+              Save New Password
+            </button>
+            <div class="auth-row-between">
+              <button type="button" class="link-btn" id="resendRecoveryOtpBtn">Resend Reset OTP</button>
+              <button type="button" class="link-btn" id="backFromRecoveryBtn">← Back to Log in</button>
+            </div>
+          </form>
+
+          <div id="authStatus" class="auth-status" hidden></div>
         </div>
 
-        <div class="segmented" role="group" aria-label="Authentication Mode">
-          <button type="button" id="authTabSignIn" aria-pressed="true">Sign In</button>
-          <button type="button" id="authTabSignUp" aria-pressed="false">Create Account</button>
+        <!-- Instagram-style bottom switch card -->
+        <div class="ig-switch-card" id="authSwitchCard">
+          <span id="authSwitchPrompt">Don't have an account?</span>
+          <button type="button" class="link-btn" id="authSwitchBtn">Sign up</button>
         </div>
-
-        <!-- Sign In / Create Account Form -->
-        <form id="authForm" class="auth-form">
-          <div class="field-group" id="authNameGroup" hidden>
-            <label for="authName">Full Name</label>
-            <input type="text" id="authName" placeholder="Harshit Mishra" />
-          </div>
-          <div class="field-group">
-            <label for="authEmail">Email Address</label>
-            <input type="email" id="authEmail" required placeholder="student@gmail.com" />
-          </div>
-          <div class="field-group">
-            <label for="authPassword">Password</label>
-            <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 characters" />
-          </div>
-          <button type="submit" class="btn btn-primary" id="authSubmitBtn" style="justify-content: center; padding: 10px;">
-            Sign In
-          </button>
-          <div style="text-align: center;">
-            <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot Password?</button>
-          </div>
-        </form>
-
-        <!-- Email OTP Verification Form -->
-        <form id="otpForm" class="auth-form" hidden>
-          <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">
-            We sent a verification OTP token to <strong id="otpEmailDisplay"></strong>. Enter the code below to verify and log in.
-          </p>
-          <div class="field-group">
-            <label for="otpTokenInput">Email OTP Token</label>
-            <input
-              type="text"
-              id="otpTokenInput"
-              inputmode="numeric"
-              maxlength="8"
-              required
-              placeholder="Enter 6-digit OTP"
-              style="letter-spacing: 0.2em; font-weight: 700; text-align: center; font-size: 1.1rem;"
-            />
-          </div>
-          <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 10px;">
-            Verify OTP &amp; Login
-          </button>
-          <div class="auth-row-between">
-            <button type="button" class="link-btn" id="resendOtpBtn">Resend OTP</button>
-            <button type="button" class="link-btn" id="backFromOtpBtn">← Back</button>
-          </div>
-        </form>
-
-        <!-- Forgot Password Form -->
-        <form id="forgotForm" class="auth-form" hidden>
-          <div class="field-group">
-            <label for="resetEmail">Registered Email</label>
-            <input type="email" id="resetEmail" required placeholder="student@example.com" />
-          </div>
-          <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 10px;">
-            Send Password Reset OTP
-          </button>
-          <button type="button" class="link-btn" id="backToSignInBtn" style="text-align: center;">
-            ← Back to Sign In
-          </button>
-        </form>
-
-        <!-- Recovery OTP + New Password Form -->
-        <form id="recoveryForm" class="auth-form" hidden>
-          <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">
-            Enter the recovery OTP sent to <strong id="recoveryEmailDisplay"></strong> and choose a new password.
-          </p>
-          <div class="field-group">
-            <label for="recoveryOtpInput">Recovery OTP Token</label>
-            <input type="text" id="recoveryOtpInput" inputmode="numeric" maxlength="8" required placeholder="Enter OTP" />
-          </div>
-          <div class="field-group">
-            <label for="recoveryNewPassword">New Password</label>
-            <input type="password" id="recoveryNewPassword" required minlength="6" placeholder="Min. 6 characters" />
-          </div>
-          <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 10px;">
-            Save New Password
-          </button>
-          <div class="auth-row-between">
-            <button type="button" class="link-btn" id="resendRecoveryOtpBtn">Resend Reset OTP</button>
-            <button type="button" class="link-btn" id="backFromRecoveryBtn">← Back to Sign In</button>
-          </div>
-        </form>
-
-        <div id="authStatus" class="auth-status" hidden></div>
 
         <div class="auth-credit">BijliHisab · A product by TeamZero9 · Developed by Harshit Mishra</div>
       </div>
