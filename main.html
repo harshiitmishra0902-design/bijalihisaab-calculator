@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BijliHisab — Main Page</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <img
+            src="./assets/bijlihisab-logo.jpg"
+            alt="BijliHisab Logo"
+            style="width: 48px; height: 48px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border);"
+          />
+          <div>
+            <h1>BijliHisab — Chhattisgarh Bill Calculator</h1>
+            <p id="welcomeUser">Welcome</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-sm" id="loadExampleBtn">Load Example (7 Oct → 8 Dec)</button>
+          <button type="button" class="btn btn-sm" id="exportCsvBtn">Export CSV</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="logoutBtn">Logout</button>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="card" aria-labelledby="meter-heading">
+          <h2 class="card-title" id="meter-heading">
+            <span>1. Enter Meter Readings &amp; Dates</span>
+            <span class="pill">5 + 1 kWh Drum</span>
+          </h2>
+
+          <div class="reading-pair">
+            <div class="meter-box">
+              <div class="meter-box-header">
+                <div>
+                  <div class="meter-box-label">Starting (Past) Reading</div>
+                  <div class="meter-box-sub">Last digit = 0.1 kWh (rolling)</div>
+                </div>
+                <div class="date-field">
+                  <label for="startDate">Start Date</label>
+                  <input type="date" id="startDate" />
+                </div>
+              </div>
+              <div class="meter-drum-row">
+                <div class="meter-drum" id="startDrum" role="group" aria-label="Starting meter digits"></div>
+                <div class="quick-reading-wrap">
+                  <label for="startQuick">Or type kWh</label>
+                  <input type="number" id="startQuick" step="0.1" min="0" max="99999.9" placeholder="13763.1" />
+                </div>
+              </div>
+            </div>
+
+            <div class="meter-box">
+              <div class="meter-box-header">
+                <div>
+                  <div class="meter-box-label">Ending (Current) Reading</div>
+                  <div class="meter-box-sub">Enter latest reading from meter</div>
+                </div>
+                <div class="date-field">
+                  <label for="endDate">End Date</label>
+                  <input type="date" id="endDate" />
+                </div>
+              </div>
+              <div class="meter-drum-row">
+                <div class="meter-drum" id="endDrum" role="group" aria-label="Ending meter digits"></div>
+                <div class="quick-reading-wrap">
+                  <label for="endQuick">Or type kWh</label>
+                  <input type="number" id="endQuick" step="0.1" min="0" max="99999.9" placeholder="13855.0" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="validationError" class="alert-error" hidden></div>
+
+          <div class="tariff-section">
+            <div class="segmented" role="group" aria-label="Tariff Mode">
+              <button type="button" id="modeCspdclBtn" aria-pressed="true">CSPDCL Domestic Slabs</button>
+              <button type="button" id="modeFlatBtn" aria-pressed="false">Fixed Rate (PG / Hostel)</button>
+            </div>
+
+            <div id="cspdclOptions" class="options-grid">
+              <label class="check-row"><input type="checkbox" id="prorateSlabs" checked /><span>Pro-rate slabs by days</span></label>
+              <label class="check-row"><input type="checkbox" id="includeFixedCharge" checked /><span>Fixed charge (₹20/kW/mo)</span></label>
+              <label class="check-row"><input type="checkbox" id="includeVca" checked /><span>VCA / FPPAS (₹0.30/unit)</span></label>
+              <label class="check-row"><input type="checkbox" id="includeDuty" checked /><span>Electricity Duty (8%)</span></label>
+              <label class="check-row"><input type="checkbox" id="applyHalfBijli" /><span>CG Half Bijli (50% off ≤400u)</span></label>
+              <div class="inline-field">
+                <label for="sanctionedLoad">Sanctioned Load (kW)</label>
+                <input type="number" id="sanctionedLoad" min="0.5" max="20" step="0.5" value="1" />
+              </div>
+            </div>
+
+            <div id="flatOptions" class="options-grid" hidden>
+              <div class="inline-field">
+                <label for="flatRateInput">Rate per Unit (₹ / kWh)</label>
+                <input type="number" id="flatRateInput" min="0" step="0.25" value="6.5" />
+              </div>
+            </div>
+          </div>
+
+          <form class="save-bar" id="saveForm">
+            <input type="text" id="noteInput" maxlength="60" placeholder="Label (e.g. Room Meter Oct–Dec 2026)" />
+            <button type="submit" class="btn btn-primary" id="saveBtn">Save to History</button>
+            <button type="button" class="btn" id="saveReloadBtn">Save &amp; Reload</button>
+            <button type="button" class="btn btn-danger-ghost" id="cancelEditBtn" hidden>Cancel Edit</button>
+          </form>
+          <div id="saveBanner" class="pill" style="margin-top: 10px; background: var(--accent-soft); color: var(--accent);" hidden>
+            Saved and reloaded — showing your latest final result.
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="result-heading">
+          <h2 class="card-title" id="result-heading">
+            <span>2. Usage &amp; Bill Breakdown</span>
+            <span class="pill tabular" id="periodBadge">0 days</span>
+          </h2>
+
+          <div class="hero-total">
+            <div>
+              <div class="label">Estimated Total Bill</div>
+              <div class="amount tabular" id="totalAmount">₹0.00</div>
+            </div>
+            <div style="text-align: right">
+              <div class="label">Tariff Applied</div>
+              <div class="tabular" style="font-weight: 700; font-size: 0.95rem" id="tariffApplied">CSPDCL Slabs</div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-tile"><div class="k">Units Used (kWh)</div><div class="v tabular" id="unitsUsed">0.0 kWh</div></div>
+            <div class="metric-tile"><div class="k">Total Watt-Hours (Wh)</div><div class="v tabular" id="wattsUsed">0 Wh</div></div>
+            <div class="metric-tile"><div class="k">Avg. Daily Usage</div><div class="v tabular" id="avgDaily">0.00 kWh/day</div></div>
+            <div class="metric-tile"><div class="k">Avg. Continuous Load</div><div class="v tabular" id="avgWatts">0.0 W</div></div>
+          </div>
+
+          <table class="breakdown-list" aria-label="Bill breakdown">
+            <thead><tr><th>Component / Slab</th><th>Units</th><th>Amount</th></tr></thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </section>
+      </main>
+
+      <section class="card history-card" aria-labelledby="history-heading">
+        <div class="card-title">
+          <span id="history-heading">3. Saved Meter &amp; Bill History</span>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="clearHistoryBtn">Clear All</button>
+        </div>
+
+        <div class="history-stats" id="historyStats"></div>
+
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date Range</th><th>Note</th><th>Meter (kWh)</th><th>Units</th><th>Watt-Hours</th><th>Total Bill</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer style="margin-top: 24px; text-align: center; font-size: 0.82rem; color: var(--text-muted);">
+        <strong>BijliHisab</strong> · A product by <strong>TeamZero9</strong> (Founder &amp; CEO: Harshit Mishra) · Developed by <strong>Harshit Mishra</strong>
+      </footer>
+    </div>
+
+    <dialog id="receiptDialog" aria-labelledby="receiptTitle">
+      <div class="dialog-body" id="receiptContent"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="printReceiptBtn">Print</button>
+        <button type="button" class="btn btn-primary" id="closeReceiptBtn">Close</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./auth.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

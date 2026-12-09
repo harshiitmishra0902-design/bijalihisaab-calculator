@@ -1,5 +1,4 @@
 import { calculateBill } from './tariff.js';
-import { initAuthAndSplash } from './auth-splash.js';
 
 const STORAGE_KEY = 'cg_bijli_history_v1';
 const CURRENT_STATE_KEY = 'cg_bijli_current_v1';
@@ -738,15 +737,11 @@ printReceiptBtn.addEventListener('click', () => window.print());
 syncControlsFromState();
 renderHistory();
 
-let skipSplashOnBoot = false;
 try {
   if (sessionStorage.getItem(RELOAD_FLAG_KEY) === '1') {
     sessionStorage.removeItem(RELOAD_FLAG_KEY);
     saveBannerEl.hidden = false;
-    skipSplashOnBoot = true;
   }
 } catch {
   // Ignore storage errors
 }
-
-initAuthAndSplash({ skipSplashOnBoot });
