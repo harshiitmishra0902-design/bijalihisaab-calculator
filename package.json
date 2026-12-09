@@ -1,0 +1,18 @@
+{
+  "name": "bijlihisab",
+  "version": "1.0.0",
+  "description": "BijliHisab — Chhattisgarh Meter & Bill Calculator by TeamZero9 (Harshit Mishra)",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "author": "Harshit Mishra (TeamZero9)",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/cli": "^6.2.4",
+    "@capacitor/core": "^6.2.4"
+  }
+}

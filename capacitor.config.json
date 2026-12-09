@@ -1,0 +1,8 @@
+{
+  "appId": "com.teamzero9.bijlihisab",
+  "appName": "BijliHisab",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BijliHisab — Chhattisgarh Meter &amp; Unit Calculator</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./auth-splash.css" />
+  </head>
+  <body>
+    <!-- 1. Animated Intro Splash Screen -->
+    <div id="splashScreen" class="splash-screen" role="dialog" aria-label="BijliHisab Intro">
+      <div class="splash-card">
+        <button type="button" class="btn splash-skip" id="skipSplashBtn">Skip Intro →</button>
+
+        <div class="story-stage">
+          <!-- Stage 1: Simple 3-step app explainer (no person) -->
+          <div id="storyScene" class="story-scene">
+            <svg viewBox="0 0 400 185" width="100%" height="185" aria-hidden="true">
+              <defs>
+                <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.12" />
+                </filter>
+              </defs>
+
+              <!-- Step 1: Meter Card (Left) -->
+              <g filter="url(#softShadow)">
+                <rect x="16" y="22" width="154" height="136" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="93" y="42" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="800" letter-spacing="0.6">kWh METER</text>
+
+                <!-- Start Reading -->
+                <rect x="28" y="50" width="130" height="28" rx="6" fill="#0f172a" />
+                <text x="78" y="68" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700" font-family="monospace">13763</text>
+                <rect x="132" y="55" width="16" height="18" rx="3" fill="#991b1b" />
+                <text x="140" y="68" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="monospace">1</text>
+
+                <!-- End Reading -->
+                <rect x="28" y="86" width="130" height="28" rx="6" fill="#0f172a" />
+                <text x="78" y="104" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700" font-family="monospace">13855</text>
+                <rect x="132" y="91" width="16" height="18" rx="3" fill="#991b1b" />
+                <text x="140" y="104" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700" font-family="monospace">0</text>
+
+                <!-- Dates -->
+                <rect x="28" y="122" width="130" height="22" rx="5" fill="#e2e8f0" />
+                <text x="93" y="136" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="700">7 Oct → 8 Dec 2026</text>
+                <rect class="svg-scan-beam" x="28" y="52" width="130" height="4" rx="2" fill="#22c55e" opacity="0.7" />
+              </g>
+
+              <!-- Flow Arrow -->
+              <g id="flowArrow" opacity="0.35">
+                <line x1="178" y1="90" x2="214" y2="90" stroke="#0f766e" stroke-width="3" stroke-linecap="round" />
+                <polyline points="206,82 216,90 206,98" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+
+              <!-- Step 2 & 3: Result Card (Right) -->
+              <g filter="url(#softShadow)">
+                <rect x="224" y="22" width="160" height="136" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+
+                <!-- Waiting state -->
+                <g id="phoneStepWait">
+                  <text x="304" y="84" text-anchor="middle" fill="#64748b" font-size="10" font-weight="700">CSPDCL / FLAT RATE</text>
+                  <text x="304" y="102" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-weight="600">Ready to calculate…</text>
+                </g>
+
+                <!-- Calculating / Total Amount -->
+                <g id="phoneStepTotal" hidden>
+                  <text x="304" y="44" text-anchor="middle" fill="#475569" font-size="8.5" font-weight="700">91.9 kWh · 91,900 Wh</text>
+                  <rect x="238" y="54" width="132" height="60" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8" />
+                  <text x="304" y="72" text-anchor="middle" fill="#065f46" font-size="8" font-weight="800" letter-spacing="0.5">TOTAL BILL</text>
+                  <text x="304" y="98" text-anchor="middle" fill="#047857" font-size="20" font-weight="800" id="animRupeeCounter">₹ 0.00</text>
+
+                  <!-- Saved badge (Beat 3) -->
+                  <g id="savedBadge" hidden>
+                    <rect x="248" y="122" width="112" height="22" rx="11" fill="#0f766e" />
+                    <text x="304" y="136" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="700">SAVED IN HISTORY ✓</text>
+                  </g>
+                </g>
+              </g>
+            </svg>
+            <p class="story-caption" id="storyCaption">1. Enter your past &amp; current kWh meter readings</p>
+            <p class="story-sub" id="storySub">Select your start &amp; end dates</p>
+          </div>
+
+          <!-- Stage 2: BijliHisab Logo + TeamZero9 Punchline -->
+          <div id="brandReveal" class="brand-reveal" hidden>
+            <img src="./assets/bijlihisab-logo.jpg" alt="BijliHisab — Calculate and save your past bijli bill" class="splash-logo" />
+            <div class="punchline-box">
+              <div class="punchline-main">A product by TeamZero9</div>
+              <div class="punchline-sub">Founder &amp; CEO: Harshit Mishra</div>
+              <div class="punchline-sub" style="margin-top: 4px; color: #334155;">Developed by Harshit Mishra</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="splash-progress" aria-hidden="true">
+          <div class="splash-progress-bar" id="splashProgressBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Sign In / Create Account / Email OTP / Forgot Password Screen (Instagram Dark-Mode Style) -->
+    <div id="authScreen" class="auth-screen" hidden>
+      <div class="auth-stack">
+        <div class="auth-card">
+          <div class="auth-logo-wrap" id="authLogoWrap">
+            <img src="./assets/bijlihisab-logo.jpg" alt="BijliHisab Logo" class="auth-logo" />
+          </div>
+
+          <!-- Sign In / Create Account Form -->
+          <form id="authForm" class="auth-form">
+            <button type="button" class="ig-back-btn" id="backFromSignUpBtn" aria-label="Back to Log in" hidden>‹</button>
+            <h2 class="ig-heading" id="authHeading">Log into BijliHisab</h2>
+            <p class="ig-subtext" id="authSubtext" hidden>Create your account to save &amp; track bills.</p>
+
+            <div class="field-group" id="authNameGroup" hidden>
+              <input type="text" id="authName" placeholder="Full name" aria-label="Full name" />
+            </div>
+            <div class="field-group">
+              <input type="email" id="authEmail" required placeholder="Email address" aria-label="Email address" />
+            </div>
+            <div class="field-group">
+              <input type="password" id="authPassword" required minlength="6" placeholder="Password" aria-label="Password" />
+            </div>
+
+            <button type="submit" class="btn btn-ig-pill" id="authSubmitBtn">
+              Log in
+            </button>
+
+            <div id="igForgotWrap" class="ig-forgot-wrap">
+              <button type="button" class="ig-forgot-btn" id="forgotPasswordBtn">Find your account</button>
+            </div>
+
+            <div id="igCreateWrap" class="ig-create-wrap">
+              <button type="button" class="btn btn-ig-outline" id="authSwitchBtn">
+                Create new account
+              </button>
+            </div>
+          </form>
+
+          <!-- Email OTP Verification Form -->
+          <form id="otpForm" class="auth-form" hidden>
+            <button type="button" class="ig-back-btn" id="backFromOtpBtn" aria-label="Back">‹</button>
+            <h2 class="ig-heading">Verify your email</h2>
+            <p class="ig-subtext">
+              Enter the verification code sent to <strong id="otpEmailDisplay"></strong>.
+            </p>
+            <div class="field-group">
+              <input
+                type="text"
+                id="otpTokenInput"
+                inputmode="numeric"
+                maxlength="10"
+                required
+                placeholder="Enter 6-digit OTP"
+                aria-label="Email OTP Token"
+                style="letter-spacing: 0.2em; font-weight: 700; text-align: center; font-size: 1.05rem;"
+              />
+            </div>
+            <button type="submit" class="btn btn-ig-pill">
+              Continue
+            </button>
+            <div style="text-align: center; margin-top: 6px;">
+              <button type="button" class="ig-link-blue" id="resendOtpBtn">Resend OTP</button>
+            </div>
+          </form>
+
+          <!-- Forgot Password Step 1: Enter Email -->
+          <form id="forgotForm" class="auth-form" hidden>
+            <button type="button" class="ig-back-btn" id="backToSignInBtn" aria-label="Back to Log in">‹</button>
+            <h2 class="ig-heading">Find your account</h2>
+            <p class="ig-subtext">
+              Enter your registered Gmail / email address.
+            </p>
+            <div class="field-group">
+              <input type="email" id="resetEmail" required placeholder="Email address" aria-label="Registered Email" />
+            </div>
+            <p class="ig-helper-note">
+              Supabase will send a verification code to your email.
+            </p>
+            <button type="submit" class="btn btn-ig-pill" id="forgotSubmitBtn">
+              Generate OTP
+            </button>
+          </form>
+
+          <!-- Forgot Password Step 2: Verify OTP Code -->
+          <form id="recoveryOtpForm" class="auth-form" hidden>
+            <button type="button" class="ig-back-btn" id="backFromRecoveryOtpBtn" aria-label="Back">‹</button>
+            <h2 class="ig-heading">Verify reset code</h2>
+            <p class="ig-subtext">
+              Enter the code sent to <strong id="recoveryEmailDisplay"></strong>.
+            </p>
+            <div class="field-group">
+              <input
+                type="text"
+                id="recoveryOtpInput"
+                inputmode="numeric"
+                maxlength="10"
+                required
+                placeholder="Enter 6-digit OTP"
+                aria-label="Recovery OTP Token"
+                style="letter-spacing: 0.2em; font-weight: 700; text-align: center; font-size: 1.05rem;"
+              />
+            </div>
+            <button type="submit" class="btn btn-ig-pill" id="verifyRecoveryOtpBtn">
+              Verify Code
+            </button>
+            <div style="text-align: center; margin-top: 6px;">
+              <button type="button" class="ig-link-blue" id="resendRecoveryOtpBtn">Resend OTP</button>
+            </div>
+          </form>
+
+          <!-- Forgot Password Step 3: Create New Password -->
+          <form id="recoveryPasswordForm" class="auth-form" hidden>
+            <button type="button" class="ig-back-btn" id="backFromRecoveryPwdBtn" aria-label="Back to Log in">‹</button>
+            <h2 class="ig-heading">Create new password</h2>
+            <p class="ig-subtext">
+              Your email is verified. Set a new password for your account.
+            </p>
+            <div class="field-group">
+              <input type="password" id="recoveryNewPassword" required minlength="6" placeholder="New password (min. 6 chars)" aria-label="New Password" />
+            </div>
+            <div class="field-group">
+              <input type="password" id="recoveryConfirmPassword" required minlength="6" placeholder="Confirm new password" aria-label="Confirm New Password" />
+            </div>
+            <button type="submit" class="btn btn-ig-pill" id="saveNewPasswordBtn">
+              Save New Password
+            </button>
+          </form>
+
+          <!-- Save Login Credentials Popup (after Create Account OTP verification) -->
+          <div id="saveCredsModal" class="ig-save-creds" hidden>
+            <div class="ig-save-icon" aria-hidden="true">⚡</div>
+            <h2 class="ig-heading" style="text-align: center;">Save your login info?</h2>
+            <p class="ig-subtext" style="text-align: center;">
+              We can save your login info for <strong id="saveCredsEmailDisplay"></strong> so you won't need to type it again next time.
+            </p>
+            <button type="button" class="btn btn-ig-pill" id="saveCredsYesBtn">
+              Save
+            </button>
+            <button type="button" class="btn btn-ig-outline" id="saveCredsNoBtn" style="margin-top: 8px;">
+              Not now
+            </button>
+          </div>
+
+          <div id="authStatus" class="auth-status" hidden></div>
+        </div>
+
+        <div class="auth-credit">BijliHisab · TeamZero9 · Developed by Harshit Mishra</div>
+      </div>
+    </div>
+
+    <!-- 3. Main Calculator Interface -->
+    <div class="app-shell" id="appShell" hidden>
+      <header class="app-header">
+        <div class="brand">
+          <img src="./assets/bijlihisab-logo.jpg" alt="BijliHisab Logo" class="header-logo-img" />
+          <div>
+            <h1>BijliHisab — Chhattisgarh Bill Calculator</h1>
+            <p>A product by <strong>TeamZero9</strong> · Founder &amp; CEO: Harshit Mishra</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-sm" id="replayIntroBtn">Replay Intro</button>
+          <button type="button" class="btn btn-sm" id="loadExampleBtn">
+            Load Example (7 Oct → 8 Dec)
+          </button>
+          <button type="button" class="btn btn-sm" id="exportCsvBtn">Export CSV</button>
+          <div class="user-pill">
+            <span id="userLabel">Student</span>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="signOutBtn">Sign Out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <!-- Left: Meter Inputs & Tariff Settings -->
+        <section class="card" aria-labelledby="meter-heading">
+          <h2 class="card-title" id="meter-heading">
+            <span>1. Enter Meter Readings &amp; Dates</span>
+            <span class="pill">5 + 1 kWh Drum</span>
+          </h2>
+
+          <div class="reading-pair">
+            <!-- Start Reading -->
+            <div class="meter-box">
+              <div class="meter-box-header">
+                <div>
+                  <div class="meter-box-label">Starting (Past) Reading</div>
+                  <div class="meter-box-sub">Last red digit = 0.1 kWh (rolling)</div>
+                </div>
+                <div class="date-field">
+                  <label for="startDate">Start Date</label>
+                  <input type="date" id="startDate" />
+                </div>
+              </div>
+              <div class="meter-drum-row">
+                <div class="meter-drum" id="startDrum" role="group" aria-label="Starting meter digits"></div>
+                <div class="quick-reading-wrap">
+                  <label for="startQuick">Or type kWh</label>
+                  <input
+                    type="number"
+                    id="startQuick"
+                    step="0.1"
+                    min="0"
+                    max="99999.9"
+                    placeholder="13763.1"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- End Reading -->
+            <div class="meter-box">
+              <div class="meter-box-header">
+                <div>
+                  <div class="meter-box-label">Ending (Current) Reading</div>
+                  <div class="meter-box-sub">Enter latest reading from meter</div>
+                </div>
+                <div class="date-field">
+                  <label for="endDate">End Date</label>
+                  <input type="date" id="endDate" />
+                </div>
+              </div>
+              <div class="meter-drum-row">
+                <div class="meter-drum" id="endDrum" role="group" aria-label="Ending meter digits"></div>
+                <div class="quick-reading-wrap">
+                  <label for="endQuick">Or type kWh</label>
+                  <input
+                    type="number"
+                    id="endQuick"
+                    step="0.1"
+                    min="0"
+                    max="99999.9"
+                    placeholder="13855.0"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="validationError" class="alert-error" hidden></div>
+
+          <!-- Tariff Options -->
+          <div class="tariff-section">
+            <div class="segmented" role="group" aria-label="Tariff Mode">
+              <button type="button" id="modeCspdclBtn" aria-pressed="true">
+                CSPDCL Domestic Slabs
+              </button>
+              <button type="button" id="modeFlatBtn" aria-pressed="false">
+                Fixed Rate (PG / Hostel)
+              </button>
+            </div>
+
+            <div id="cspdclOptions" class="options-grid">
+              <label class="check-row">
+                <input type="checkbox" id="prorateSlabs" checked />
+                <span>Pro-rate slabs by days</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="includeFixedCharge" checked />
+                <span>Fixed charge (₹20/kW/mo)</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="includeVca" checked />
+                <span>VCA / FPPAS (₹0.30/unit)</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="includeDuty" checked />
+                <span>Electricity Duty (8%)</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="applyHalfBijli" />
+                <span>CG Half Bijli (50% off ≤400u)</span>
+              </label>
+              <div class="inline-field">
+                <label for="sanctionedLoad">Sanctioned Load (kW)</label>
+                <input type="number" id="sanctionedLoad" min="0.5" max="20" step="0.5" value="1" />
+              </div>
+            </div>
+
+            <div id="flatOptions" class="options-grid" hidden>
+              <div class="inline-field">
+                <label for="flatRateInput">Rate per Unit (₹ / kWh)</label>
+                <input type="number" id="flatRateInput" min="0" step="0.25" value="6.5" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Save to History -->
+          <form class="save-bar" id="saveForm">
+            <input
+              type="text"
+              id="noteInput"
+              maxlength="60"
+              placeholder="Label (e.g. Room Meter Oct–Dec 2026)"
+            />
+            <button type="submit" class="btn btn-primary" id="saveBtn">
+              Save to History
+            </button>
+            <button type="button" class="btn" id="saveReloadBtn" title="Save changes, reload page, and show final result">
+              Save &amp; Reload
+            </button>
+            <button type="button" class="btn btn-danger-ghost" id="cancelEditBtn" hidden>
+              Cancel Edit
+            </button>
+          </form>
+          <div id="saveBanner" class="pill" style="margin-top: 10px; background: var(--accent-soft); color: var(--accent);" hidden>
+            Saved and reloaded — showing your latest final result.
+          </div>
+        </section>
+
+        <!-- Right: Live Calculation & Breakdown -->
+        <section class="card" aria-labelledby="result-heading">
+          <h2 class="card-title" id="result-heading">
+            <span>2. Usage &amp; Bill Breakdown</span>
+            <span class="pill tabular" id="periodBadge">0 days</span>
+          </h2>
+
+          <div class="hero-total">
+            <div>
+              <div class="label">Estimated Total Bill</div>
+              <div class="amount tabular" id="totalAmount">₹0.00</div>
+            </div>
+            <div style="text-align: right">
+              <div class="label">Tariff Applied</div>
+              <div class="tabular" style="font-weight: 700; font-size: 0.95rem" id="tariffApplied">
+                CSPDCL Slabs
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <div class="k">Units Used (kWh)</div>
+              <div class="v tabular" id="unitsUsed">0.0 kWh</div>
+            </div>
+            <div class="metric-tile">
+              <div class="k">Total Watt-Hours (Wh)</div>
+              <div class="v tabular" id="wattsUsed">0 Wh</div>
+            </div>
+            <div class="metric-tile">
+              <div class="k">Avg. Daily Usage</div>
+              <div class="v tabular" id="avgDaily">0.00 kWh/day</div>
+            </div>
+            <div class="metric-tile">
+              <div class="k">Avg. Continuous Load</div>
+              <div class="v tabular" id="avgWatts">0.0 W</div>
+            </div>
+          </div>
+
+          <table class="breakdown-list" aria-label="Bill breakdown">
+            <thead>
+              <tr>
+                <th>Component / Slab</th>
+                <th>Units</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </section>
+      </main>
+
+      <!-- History Section -->
+      <section class="card history-card" aria-labelledby="history-heading">
+        <div class="card-title">
+          <span id="history-heading">3. Saved Meter &amp; Bill History</span>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="clearHistoryBtn">
+            Clear All
+          </button>
+        </div>
+
+        <div class="history-stats" id="historyStats"></div>
+
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date Range</th>
+                <th>Note</th>
+                <th>Meter (kWh)</th>
+                <th>Units</th>
+                <th>Watt-Hours</th>
+                <th>Total Bill</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer style="margin-top: 24px; text-align: center; font-size: 0.82rem; color: var(--text-muted);">
+        <strong>BijliHisab</strong> · A product by <strong>TeamZero9</strong> (Founder &amp; CEO: Harshit Mishra) · Developed by <strong>Harshit Mishra</strong>
+      </footer>
+    </div>
+
+    <!-- Receipt Modal -->
+    <dialog id="receiptDialog" aria-labelledby="receiptTitle">
+      <div class="dialog-body" id="receiptContent"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="printReceiptBtn">Print</button>
+        <button type="button" class="btn btn-primary" id="closeReceiptBtn">Close</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

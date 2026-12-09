@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BijliHisab — Chhattisgarh Meter &amp; Unit Calculator</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./auth-splash.css" />
+  </head>
+  <body>
+    <!-- 1. User-Friendly 5s Intro Animation (No Skip) -->
+    <div id="splashScreen" class="splash-screen" role="dialog" aria-label="BijliHisab Intro">
+      <div class="splash-card">
+        <img
+          src="./assets/bijlihisab-logo.jpg"
+          alt="BijliHisab — Calculate and save your past bijli bill"
+          class="friendly-logo"
+        />
+        <h2 class="friendly-title">Welcome to BijliHisab</h2>
+        <p class="friendly-sub" id="splashStatusText">Simple Chhattisgarh electricity bill &amp; unit calculator</p>
+
+        <div class="friendly-steps" aria-hidden="true">
+          <div class="friendly-step active" id="fStep1">1. Enter Meter</div>
+          <div class="friendly-step" id="fStep2">2. See ₹ Bill</div>
+          <div class="friendly-step" id="fStep3">3. Save History</div>
+        </div>
+
+        <div class="friendly-credit" id="friendlyCredit" hidden>
+          <strong>A product by TeamZero9</strong><br />
+          Founder &amp; CEO: Harshit Mishra · Developed by Harshit Mishra
+        </div>
+
+        <div class="splash-progress" aria-hidden="true">
+          <div class="splash-progress-bar" id="splashProgressBar"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Sign In / Create Account / Email OTP / Forgot Password Screen -->
+    <div id="authScreen" class="auth-screen" hidden>
+      <div class="auth-card">
+        <div class="auth-logo-wrap">
+          <img src="./assets/bijlihisab-logo.jpg" alt="BijliHisab Logo" class="auth-logo" />
+          <div class="auth-tagline">A product by TeamZero9 · Founder &amp; CEO: Harshit Mishra</div>
+        </div>
+
+        <div class="segmented" role="group" aria-label="Authentication Mode">
+          <button type="button" id="authTabSignIn" aria-pressed="true">Sign In</button>
+          <button type="button" id="authTabSignUp" aria-pressed="false">Create Account</button>
+        </div>
+
+        <!-- Sign In / Create Account Form -->
+        <form id="authForm" class="auth-form">
+          <div class="field-group" id="authNameGroup" hidden>
+            <label for="authName">Full Name</label>
+            <input type="text" id="authName" placeholder="Harshit Mishra" />
+          </div>
+          <div class="field-group">
+            <label for="authEmail">Email Address</label>
+            <input type="email" id="authEmail" required placeholder="student@gmail.com" />
+          </div>
+          <div class="field-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" required minlength="6" placeholder="Min. 6 characters" />
+          </div>
+          <button type="submit" class="btn btn-primary" id="authSubmitBtn" style="justify-content: center; padding: 10px;">
+            Sign In
+          </button>
+          <div style="text-align: center;">
+            <button type="button" class="link-btn" id="forgotPasswordBtn">Forgot Password?</button>
+          </div>
+        </form>
+
+        <!-- Email OTP Verification Form -->
+        <form id="otpForm" class="auth-form" hidden>
+          <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">
+            We sent a verification OTP token to <strong id="otpEmailDisplay"></strong>. Enter the code below to verify and log in.
+          </p>
+          <div class="field-group">
+            <label for="otpTokenInput">Email OTP Token</label>
+            <input
+              type="text"
+              id="otpTokenInput"
+              inputmode="numeric"
+              maxlength="8"
+              required
+              placeholder="Enter 6-digit OTP"
+              style="letter-spacing: 0.2em; font-weight: 700; text-align: center; font-size: 1.1rem;"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 10px;">
+            Verify OTP &amp; Login
+          </button>
+          <div class="auth-row-between">
+            <button type="button" class="link-btn" id="resendOtpBtn">Resend OTP</button>
+            <button type="button" class="link-btn" id="backFromOtpBtn">← Back</button>
+          </div>
+        </form>
+
+        <!-- Forgot Password Form -->
+        <form id="forgotForm" class="auth-form" hidden>
+          <div class="field-group">
+            <label for="resetEmail">Registered Email</label>
+            <input type="email" id="resetEmail" required placeholder="student@example.com" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 10px;">
+            Send Password Reset OTP
+          </button>
+          <button type="button" class="link-btn" id="backToSignInBtn" style="text-align: center;">
+            ← Back to Sign In
+          </button>
+        </form>
+
+        <!-- Recovery OTP + New Password Form -->
+        <form id="recoveryForm" class="auth-form" hidden>
+          <p style="margin: 0; font-size: 0.84rem; color: var(--text-muted);">
+            Enter the recovery OTP sent to <strong id="recoveryEmailDisplay"></strong> and choose a new password.
+          </p>
+          <div class="field-group">
+            <label for="recoveryOtpInput">Recovery OTP Token</label>
+            <input type="text" id="recoveryOtpInput" inputmode="numeric" maxlength="8" required placeholder="Enter OTP" />
+          </div>
+          <div class="field-group">
+            <label for="recoveryNewPassword">New Password</label>
+            <input type="password" id="recoveryNewPassword" required minlength="6" placeholder="Min. 6 characters" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="justify-content: center; padding: 10px;">
+            Save New Password
+          </button>
+          <div class="auth-row-between">
+            <button type="button" class="link-btn" id="resendRecoveryOtpBtn">Resend Reset OTP</button>
+            <button type="button" class="link-btn" id="backFromRecoveryBtn">← Back to Sign In</button>
+          </div>
+        </form>
+
+        <div id="authStatus" class="auth-status" hidden></div>
+
+        <div class="auth-credit">BijliHisab · A product by TeamZero9 · Developed by Harshit Mishra</div>
+      </div>
+    </div>
+
+    <!-- 3. Main Calculator Interface -->
+    <div class="app-shell" id="appShell" hidden>
+      <header class="app-header">
+        <div class="brand">
+          <img src="./assets/bijlihisab-logo.jpg" alt="BijliHisab Logo" class="header-logo-img" />
+          <div>
+            <h1>BijliHisab — Chhattisgarh Bill Calculator</h1>
+            <p>A product by <strong>TeamZero9</strong> · Founder &amp; CEO: Harshit Mishra</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-sm" id="replayIntroBtn">Replay Intro</button>
+          <button type="button" class="btn btn-sm" id="loadExampleBtn">
+            Load Example (7 Oct → 8 Dec)
+          </button>
+          <button type="button" class="btn btn-sm" id="exportCsvBtn">Export CSV</button>
+          <div class="user-pill">
+            <span id="userLabel">Student</span>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="signOutBtn">Sign Out</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <!-- Left: Meter Inputs & Tariff Settings -->
+        <section class="card" aria-labelledby="meter-heading">
+          <h2 class="card-title" id="meter-heading">
+            <span>1. Enter Meter Readings &amp; Dates</span>
+            <span class="pill">5 + 1 kWh Drum</span>
+          </h2>
+
+          <div class="reading-pair">
+            <!-- Start Reading -->
+            <div class="meter-box">
+              <div class="meter-box-header">
+                <div>
+                  <div class="meter-box-label">Starting (Past) Reading</div>
+                  <div class="meter-box-sub">Last red digit = 0.1 kWh (rolling)</div>
+                </div>
+                <div class="date-field">
+                  <label for="startDate">Start Date</label>
+                  <input type="date" id="startDate" />
+                </div>
+              </div>
+              <div class="meter-drum-row">
+                <div class="meter-drum" id="startDrum" role="group" aria-label="Starting meter digits"></div>
+                <div class="quick-reading-wrap">
+                  <label for="startQuick">Or type kWh</label>
+                  <input
+                    type="number"
+                    id="startQuick"
+                    step="0.1"
+                    min="0"
+                    max="99999.9"
+                    placeholder="13763.1"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- End Reading -->
+            <div class="meter-box">
+              <div class="meter-box-header">
+                <div>
+                  <div class="meter-box-label">Ending (Current) Reading</div>
+                  <div class="meter-box-sub">Enter latest reading from meter</div>
+                </div>
+                <div class="date-field">
+                  <label for="endDate">End Date</label>
+                  <input type="date" id="endDate" />
+                </div>
+              </div>
+              <div class="meter-drum-row">
+                <div class="meter-drum" id="endDrum" role="group" aria-label="Ending meter digits"></div>
+                <div class="quick-reading-wrap">
+                  <label for="endQuick">Or type kWh</label>
+                  <input
+                    type="number"
+                    id="endQuick"
+                    step="0.1"
+                    min="0"
+                    max="99999.9"
+                    placeholder="13855.0"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="validationError" class="alert-error" hidden></div>
+
+          <!-- Tariff Options -->
+          <div class="tariff-section">
+            <div class="segmented" role="group" aria-label="Tariff Mode">
+              <button type="button" id="modeCspdclBtn" aria-pressed="true">
+                CSPDCL Domestic Slabs
+              </button>
+              <button type="button" id="modeFlatBtn" aria-pressed="false">
+                Fixed Rate (PG / Hostel)
+              </button>
+            </div>
+
+            <div id="cspdclOptions" class="options-grid">
+              <label class="check-row">
+                <input type="checkbox" id="prorateSlabs" checked />
+                <span>Pro-rate slabs by days</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="includeFixedCharge" checked />
+                <span>Fixed charge (₹20/kW/mo)</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="includeVca" checked />
+                <span>VCA / FPPAS (₹0.30/unit)</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="includeDuty" checked />
+                <span>Electricity Duty (8%)</span>
+              </label>
+              <label class="check-row">
+                <input type="checkbox" id="applyHalfBijli" />
+                <span>CG Half Bijli (50% off ≤400u)</span>
+              </label>
+              <div class="inline-field">
+                <label for="sanctionedLoad">Sanctioned Load (kW)</label>
+                <input type="number" id="sanctionedLoad" min="0.5" max="20" step="0.5" value="1" />
+              </div>
+            </div>
+
+            <div id="flatOptions" class="options-grid" hidden>
+              <div class="inline-field">
+                <label for="flatRateInput">Rate per Unit (₹ / kWh)</label>
+                <input type="number" id="flatRateInput" min="0" step="0.25" value="6.5" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Save to History -->
+          <form class="save-bar" id="saveForm">
+            <input
+              type="text"
+              id="noteInput"
+              maxlength="60"
+              placeholder="Label (e.g. Room Meter Oct–Dec 2026)"
+            />
+            <button type="submit" class="btn btn-primary" id="saveBtn">
+              Save to History
+            </button>
+            <button type="button" class="btn" id="saveReloadBtn" title="Save changes, reload page, and show final result">
+              Save &amp; Reload
+            </button>
+            <button type="button" class="btn btn-danger-ghost" id="cancelEditBtn" hidden>
+              Cancel Edit
+            </button>
+          </form>
+          <div id="saveBanner" class="pill" style="margin-top: 10px; background: var(--accent-soft); color: var(--accent);" hidden>
+            Saved and reloaded — showing your latest final result.
+          </div>
+        </section>
+
+        <!-- Right: Live Calculation & Breakdown -->
+        <section class="card" aria-labelledby="result-heading">
+          <h2 class="card-title" id="result-heading">
+            <span>2. Usage &amp; Bill Breakdown</span>
+            <span class="pill tabular" id="periodBadge">0 days</span>
+          </h2>
+
+          <div class="hero-total">
+            <div>
+              <div class="label">Estimated Total Bill</div>
+              <div class="amount tabular" id="totalAmount">₹0.00</div>
+            </div>
+            <div style="text-align: right">
+              <div class="label">Tariff Applied</div>
+              <div class="tabular" style="font-weight: 700; font-size: 0.95rem" id="tariffApplied">
+                CSPDCL Slabs
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-tile">
+              <div class="k">Units Used (kWh)</div>
+              <div class="v tabular" id="unitsUsed">0.0 kWh</div>
+            </div>
+            <div class="metric-tile">
+              <div class="k">Total Watt-Hours (Wh)</div>
+              <div class="v tabular" id="wattsUsed">0 Wh</div>
+            </div>
+            <div class="metric-tile">
+              <div class="k">Avg. Daily Usage</div>
+              <div class="v tabular" id="avgDaily">0.00 kWh/day</div>
+            </div>
+            <div class="metric-tile">
+              <div class="k">Avg. Continuous Load</div>
+              <div class="v tabular" id="avgWatts">0.0 W</div>
+            </div>
+          </div>
+
+          <table class="breakdown-list" aria-label="Bill breakdown">
+            <thead>
+              <tr>
+                <th>Component / Slab</th>
+                <th>Units</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </section>
+      </main>
+
+      <!-- History Section -->
+      <section class="card history-card" aria-labelledby="history-heading">
+        <div class="card-title">
+          <span id="history-heading">3. Saved Meter &amp; Bill History</span>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="clearHistoryBtn">
+            Clear All
+          </button>
+        </div>
+
+        <div class="history-stats" id="historyStats"></div>
+
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Date Range</th>
+                <th>Note</th>
+                <th>Meter (kWh)</th>
+                <th>Units</th>
+                <th>Watt-Hours</th>
+                <th>Total Bill</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer style="margin-top: 24px; text-align: center; font-size: 0.82rem; color: var(--text-muted);">
+        <strong>BijliHisab</strong> · A product by <strong>TeamZero9</strong> (Founder &amp; CEO: Harshit Mishra) · Developed by <strong>Harshit Mishra</strong>
+      </footer>
+    </div>
+
+    <!-- Receipt Modal -->
+    <dialog id="receiptDialog" aria-labelledby="receiptTitle">
+      <div class="dialog-body" id="receiptContent"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="printReceiptBtn">Print</button>
+        <button type="button" class="btn btn-primary" id="closeReceiptBtn">Close</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
